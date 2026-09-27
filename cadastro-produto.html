@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Produto - Sistema de Gestão de Vendas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2c3e50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Gestão de Vendas</h1>
+    </header>
+
+    <main>
+        <h2>Cadastrar Produto</h2>
+
+        <form id="formProduto">
+
+            <label for="nome">Nome do produto</label>
+            <input type="text" id="nome" required>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="3" required></textarea>
+
+            <label for="preco">Preço</label>
+            <input type="number" id="preco" step="0.01" min="0" required>
+
+            <label for="estoque">Quantidade em estoque</label>
+            <input type="number" id="estoque" min="0" required>
+
+            <button type="submit">Cadastrar Produto</button>
+
+        </form>
+
+        <p id="mensagem"></p>
+    </main>
+
+    <script>
+        const form = document.getElementById("formProduto");
+        const mensagem = document.getElementById("mensagem");
+
+        form.addEventListener("submit", async function(evento) {
+            evento.preventDefault();
+
+            const produto = {
+                nome: document.getElementById("nome").value,
+                descricao: document.getElementById("descricao").value,
+                preco: Number(document.getElementById("preco").value),
+                estoque: Number(document.getElementById("estoque").value)
+            };
+
+            try {
+                const resposta = await fetch("http://localhost:3000/produtos", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(produto)
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(dados.erro || "Erro ao cadastrar produto.");
+                }
+
+                mensagem.textContent = "Produto cadastrado com sucesso!";
+                form.reset();
+
+            } catch (erro) {
+                mensagem.textContent = "Não foi possível cadastrar o produto.";
+                console.error(erro);
+            }
+        });
+    </script>
+
+</body>
+</html>

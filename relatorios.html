@@ -296,8 +296,11 @@ pedidos.forEach(pedido => {
             currency: "BRL"
         })}</td>
         <td class="${pedido.status === "Confirmado" ? "confirmado" : "pendente"}">
-            ${pedido.status}
-        </td>
+    ${pedido.status}
+    ${pedido.status === "Pendente"
+        ? `<br><button onclick="confirmarPagamento(${pedido.id})">Confirmar pagamento</button>`
+        : ""}
+</td>
     `;
 
     tabelaPedidos.appendChild(linha);
@@ -348,7 +351,25 @@ async function gerarRelatorioPeriodo() {
     }
 }
 
+async function confirmarPagamento(id) {
+    try {
+        const resposta = await fetch(`http://localhost:3000/pedidos/${id}/pagamento`, {
+            method: "PUT"
+        });
 
+        if (!resposta.ok) {
+            throw new Error("Erro ao confirmar pagamento.");
+        }
+
+        alert("Pagamento confirmado com sucesso!");
+
+        carregarRelatorio();
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível confirmar o pagamento.");
+    }
+}
 carregarRelatorio();
 </script>
 
