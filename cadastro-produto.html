@@ -109,6 +109,8 @@
         <p id="mensagem"></p>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
     <script>
         const form = document.getElementById("formProduto");
         const mensagem = document.getElementById("mensagem");
@@ -124,19 +126,7 @@
             };
 
             try {
-                const resposta = await fetch("http://localhost:3000/produtos", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(produto)
-                });
-
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-                    throw new Error(dados.erro || "Erro ao cadastrar produto.");
-                }
+                await api.cadastrarProduto(produto);
 
                 mensagem.textContent = "Produto cadastrado com sucesso!";
                 form.reset();

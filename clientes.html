@@ -88,19 +88,15 @@
         <p id="mensagem" class="mensagem"></p>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
     <script>
         async function carregarClientes() {
             const mensagem = document.getElementById("mensagem");
             const lista = document.getElementById("listaClientes");
 
             try {
-                const resposta = await fetch("http://localhost:3000/clientes");
-
-                if (!resposta.ok) {
-                    throw new Error("Erro ao buscar clientes.");
-                }
-
-                const clientes = await resposta.json();
+                const clientes = await api.listarClientes();
 
                 lista.innerHTML = "";
 

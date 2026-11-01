@@ -264,6 +264,8 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/api.js"></script>
 <script>
 const cliente = document.getElementById("cliente");
 const produto = document.getElementById("produto");
@@ -274,8 +276,7 @@ const formulario = document.getElementById("formPedido");
 const mensagem = document.getElementById("mensagem");
 async function carregarClientes() {
     try {
-        const resposta = await fetch("http://localhost:3000/clientes");
-        const clientes = await resposta.json();
+        const clientes = await api.listarClientes();
 
         clientes.forEach(clienteCadastrado => {
             const opcao = document.createElement("option");
@@ -293,8 +294,7 @@ async function carregarClientes() {
 carregarClientes();
 async function carregarProdutos() {
     try {
-        const resposta = await fetch("http://localhost:3000/produtos");
-        const produtos = await resposta.json();
+        const produtos = await api.listarProdutos();
 
         produtos.forEach(produtoCadastrado => {
             const opcao = document.createElement("option");
@@ -344,25 +344,11 @@ formulario.addEventListener("submit", async function(event) {
     };
 
     try {
-        const resposta = await fetch("http://localhost:3000/pedidos", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dadosPedido)
-        });
-
-        const dados = await resposta.json();
-
-        if (resposta.ok) {
-            mensagem.textContent = "Pedido registrado com sucesso!";
-            mensagem.style.display = "block";
-        } else {
-            mensagem.textContent = dados.erro || "Erro ao registrar pedido.";
-            mensagem.style.display = "block";
-        }
+        await api.cadastrarPedido(dadosPedido);
+        mensagem.textContent = "Pedido registrado com sucesso!";
+        mensagem.style.display = "block";
     } catch (erro) {
-        mensagem.textContent = "Não foi possível conectar à API.";
+        mensagem.textContent = erro.response?.data?.erro || "Não foi possível conectar à API.";
         mensagem.style.display = "block";
     }
 });

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar usuário - Venda de Caixinha de Som</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        body { align-items: center; background: #f5f5f5; display: flex; justify-content: center; min-height: 100vh; }
+        main { background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, .1); max-width: 400px; padding: 40px; text-align: center; width: 100%; }
+        h1 { color: #222; font-size: 26px; margin-bottom: 30px; }
+        .campo { margin-bottom: 18px; text-align: left; }
+        label { color: #333; display: block; font-weight: bold; margin-bottom: 7px; }
+        input { border: 1px solid #ccc; border-radius: 5px; font-size: 15px; padding: 13px; width: 100%; }
+        input:focus { border-color: #17177a; outline: none; }
+        button { background: #17177a; border: 0; border-radius: 5px; color: #fff; cursor: pointer; font-size: 16px; font-weight: bold; padding: 14px; width: 100%; }
+        button:hover { background: #0e0e58; }
+        #mensagem { margin-top: 16px; min-height: 20px; }
+        a { color: #17177a; display: block; margin-top: 18px; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 500px) { main { margin: 20px; padding: 30px 20px; } }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Criar conta</h1>
+        <form id="formCadastroUsuario">
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input id="nome" required type="text">
+            </div>
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input id="email" required type="email">
+            </div>
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input id="senha" required type="password" minlength="6">
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p id="mensagem"></p>
+        <a href="index.html">Já possui conta? Entrar</a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const formulario = document.getElementById('formCadastroUsuario');
+        const mensagem = document.getElementById('mensagem');
+
+        formulario.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            const usuario = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                senha: document.getElementById('senha').value
+            };
+
+            try {
+                await api.cadastrarUsuario(usuario);
+                mensagem.textContent = 'Usuário cadastrado com sucesso! Você já pode entrar.';
+                formulario.reset();
+            } catch (erro) {
+                mensagem.textContent = erro.response?.data?.erro || 'Não foi possível cadastrar o usuário.';
+            }
+        });
+    </script>
+</body>
+</html>

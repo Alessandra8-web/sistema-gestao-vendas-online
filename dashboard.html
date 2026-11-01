@@ -226,26 +226,28 @@
                 <p>Visão geral das vendas</p>
             </div>
 
-            <div class="usuario">
+            <div class="usuario" id="nomeUsuario">
                 👤 Vendedor
             </div>
         </header>
+
+        <p id="mensagemDashboard" aria-live="polite"></p>
 
         <section class="cards">
 
             <div class="card">
                 <p>Pedidos realizados</p>
-                <h2>24</h2>
+                <h2 id="totalPedidos">0</h2>
             </div>
 
             <div class="card">
                 <p>Pagamentos confirmados</p>
-                <h2>18</h2>
+                <h2 id="vendasConfirmadas">0</h2>
             </div>
 
             <div class="card">
                 <p>Total de vendas</p>
-                <h2>R$ 2.450,00</h2>
+                <h2 id="faturamentoTotal">R$ 0,00</h2>
             </div>
 
         </section>
@@ -266,28 +268,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>#001</td>
-                            <td>Maria Silva</td>
-                            <td>R$ 120,00</td>
-                            <td class="pago">Confirmado</td>
-                        </tr>
-
-                        <tr>
-                            <td>#002</td>
-                            <td>João Santos</td>
-                            <td>R$ 150,00</td>
-                            <td class="pendente">Pendente</td>
-                        </tr>
-
-                        <tr>
-                            <td>#003</td>
-                            <td>Ana Souza</td>
-                            <td>R$ 99,90</td>
-                            <td class="pago">Confirmado</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="ultimosPedidos"></tbody>
                 </table>
 
                 <a href="pedido.html" class="botao">
@@ -300,13 +281,7 @@
 
                 <h2>Vendas recentes</h2>
 
-                <div class="grafico">
-                    <div class="barra b1"></div>
-                    <div class="barra b2"></div>
-                    <div class="barra b3"></div>
-                    <div class="barra b4"></div>
-                    <div class="barra b5"></div>
-                </div>
+                <div class="grafico" id="graficoVendas"></div>
 
                 <a href="relatorios.html" class="botao">
                     Emitir relatório
@@ -318,7 +293,72 @@
 
     </main>
 
-</div>
+ </div>
 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/api.js"></script>
+<script>
+    const formatarMoeda = (valor) => Number(valor || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    async function carregarDashboard() {
+        const mensagem = document.getElementById('mensagemDashboard');
+        const usuario = JSON.parse(sessionStorage.getItem('usuario') || 'null');
+        if (usuario?.nome) {
+            document.getElementById('nomeUsuario').textContent = `👤 ${usuario.nome}`;
+        }
+
+        try {
+            mensagem.textContent = 'Carregando dados do dashboard...';
+            const [relatorio, pedidos] = await Promise.all([
+                api.buscarRelatorioVendas(),
+                api.listarPedidos()
+            ]);
+
+            document.getElementById('totalPedidos').textContent = relatorio.total_pedidos || 0;
+            document.getElementById('vendasConfirmadas').textContent = relatorio.vendas_confirmadas || 0;
+            document.getElementById('faturamentoTotal').textContent = formatarMoeda(relatorio.faturamento_total);
+
+            const tabela = document.getElementById('ultimosPedidos');
+            tabela.innerHTML = '';
+            pedidos.slice(0, 3).forEach((pedido) => {
+                const linha = document.createElement('tr');
+                linha.innerHTML = `
+                    <td>#${String(pedido.id).padStart(3, '0')}</td>
+                    <td>${pedido.cliente}</td>
+                    <td>${formatarMoeda(pedido.valor_total)}</td>
+                    <td class="${pedido.status === 'Confirmado' ? 'pago' : 'pendente'}">${pedido.status}</td>
+                `;
+                tabela.appendChild(linha);
+            });
+
+            if (pedidos.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="4">Nenhum pedido cadastrado.</td></tr>';
+            }
+
+            const grafico = document.getElementById('graficoVendas');
+            grafico.innerHTML = '';
+            const vendasRecentes = pedidos.slice(0, 5).reverse();
+            const maiorValor = Math.max(...vendasRecentes.map((pedido) => Number(pedido.valor_total)), 1);
+
+            vendasRecentes.forEach((pedido) => {
+                const barra = document.createElement('div');
+                barra.className = 'barra';
+                barra.style.height = `${Math.max(10, Number(pedido.valor_total) / maiorValor * 100)}%`;
+                barra.title = `Pedido #${pedido.id}: ${formatarMoeda(pedido.valor_total)}`;
+                grafico.appendChild(barra);
+            });
+
+            mensagem.textContent = 'Dados atualizados com sucesso.';
+        } catch (erro) {
+            console.error('Não foi possível carregar o dashboard:', erro);
+            mensagem.textContent = 'Não foi possível carregar os dados do dashboard.';
+        }
+    }
+
+    carregarDashboard();
+</script>
 </body>
 </html>

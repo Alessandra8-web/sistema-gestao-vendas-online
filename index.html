@@ -111,7 +111,7 @@
 
         <h1>Venda de Caixinha de Som</h1>
 
-        <form action="dashboard.html">
+        <form id="formLogin">
 
             <div class="campo">
                 <label for="email">E-mail</label>
@@ -139,11 +139,41 @@
 
         </form>
 
+        <p id="mensagem"></p>
+
+        <a href="cadastro-usuario.html" class="esqueci-senha">
+            Criar uma conta
+        </a>
+
         <a href="#" class="esqueci-senha">
             Esqueci minha senha
         </a>
 
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const formulario = document.getElementById('formLogin');
+        const mensagem = document.getElementById('mensagem');
+
+        formulario.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            const credenciais = {
+                email: document.getElementById('email').value,
+                senha: document.getElementById('senha').value
+            };
+
+            try {
+                const usuario = await api.fazerLogin(credenciais);
+                sessionStorage.setItem('usuario', JSON.stringify(usuario.usuario));
+                window.location.href = 'dashboard.html';
+            } catch (erro) {
+                mensagem.textContent = erro.response?.data?.erro || 'Não foi possível conectar à API.';
+            }
+        });
+    </script>
 
 </body>
 </html>

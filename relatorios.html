@@ -272,13 +272,13 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/api.js"></script>
 <script>
 async function carregarRelatorio() {
     try {
-        const resposta = await fetch("http://localhost:3000/relatorios/vendas");
-        const dados = await resposta.json();
-const respostaPedidos = await fetch("http://localhost:3000/pedidos");
-const pedidos = await respostaPedidos.json();
+        const dados = await api.buscarRelatorioVendas();
+const pedidos = await api.listarPedidos();
 
 const tabelaPedidos = document.getElementById("tabelaPedidos");
 
@@ -326,11 +326,7 @@ async function gerarRelatorioPeriodo() {
     }
 
     try {
-        const resposta = await fetch(
-            `http://localhost:3000/relatorios/vendas/periodo?inicio=${inicio}&fim=${fim}`
-        );
-
-        const dados = await resposta.json();
+        const dados = await api.buscarRelatorioPorPeriodo(inicio, fim);
         console.log("DADOS DO PERÍODO:", dados);
 
         document.getElementById("totalPedidos").textContent =
@@ -353,13 +349,7 @@ async function gerarRelatorioPeriodo() {
 
 async function confirmarPagamento(id) {
     try {
-        const resposta = await fetch(`http://localhost:3000/pedidos/${id}/pagamento`, {
-            method: "PUT"
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao confirmar pagamento.");
-        }
+        await api.confirmarPagamento(id);
 
         alert("Pagamento confirmado com sucesso!");
 

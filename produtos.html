@@ -89,19 +89,15 @@
         <p id="mensagem" class="mensagem"></p>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/api.js"></script>
     <script>
         async function carregarProdutos() {
             const lista = document.getElementById("listaProdutos");
             const mensagem = document.getElementById("mensagem");
 
             try {
-                const resposta = await fetch("http://localhost:3000/produtos");
-
-                if (!resposta.ok) {
-                    throw new Error("Erro ao buscar produtos.");
-                }
-
-                const produtos = await resposta.json();
+                const produtos = await api.listarProdutos();
 
                 lista.innerHTML = "";
 
