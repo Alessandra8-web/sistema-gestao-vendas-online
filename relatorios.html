@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +56,7 @@
 
         .menu nav a:hover,
         .menu nav a.ativo {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .conteudo {
@@ -83,7 +84,7 @@
             background: white;
             padding: 22px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
         }
 
         .card p {
@@ -99,7 +100,7 @@
             background: white;
             padding: 25px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
         }
 
         .box h2 {
@@ -111,7 +112,8 @@
             border-collapse: collapse;
         }
 
-        th, td {
+        th,
+        td {
             text-align: left;
             padding: 13px 10px;
             border-bottom: 1px solid #ddd;
@@ -149,6 +151,7 @@
         }
 
         @media print {
+
             .menu,
             .cabecalho p,
             .botao {
@@ -182,198 +185,201 @@
             }
         }
     </style>
+    <script src="js/authGuard.js"></script>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <aside class="menu">
+        <aside class="menu">
 
-        <div class="logo">
-            <span>🔊</span>
-            <h2>Gestão de Vendas</h2>
-        </div>
-
-        <nav>
-            <a href="dashboard.html">🏠 Dashboard</a>
-            <a href="pedido.html">🛒 Pedidos</a>
-            <a href="#">📦 Produtos</a>
-            <a href="relatorios.html" class="ativo">📊 Relatórios</a>
-            <a href="index.html">🚪 Sair</a>
-        </nav>
-
-    </aside>
-
-    <main class="conteudo">
-
-        <header class="cabecalho">
-            <h1>Relatórios</h1>
-            <p>Acompanhe o desempenho das vendas</p>
-        </header>
-
-        <section class="cards">
-
-            <div class="card">
-                <p>Total de pedidos</p>
-                <h2 id="totalPedidos">24</h2>
+            <div class="logo">
+                <span>🔊</span>
+                <h2>Gestão de Vendas</h2>
             </div>
 
-            <div class="card">
-                <p>Vendas confirmadas</p>
-                <h2 id="vendasConfirmadas">18</h2>
-            </div>
+            <nav>
+                <a href="dashboard.html">🏠 Dashboard</a>
+                <a href="pedido.html">🛒 Pedidos</a>
+                <a href="#">📦 Produtos</a>
+                <a href="relatorios.html" class="ativo">📊 Relatórios</a>
+                <a href="index.html" onclick="logout(); return false;">🚪 Sair</a>
+            </nav>
 
-            <div class="card">
-                <p>Faturamento</p>
-                <h2 id="faturamentoTotal">R$ 2.450,00</h2>
-            </div>
+        </aside>
 
-        </section>
+        <main class="conteudo">
 
-        <section class="box">
-<div class="filtro-periodo">
-    <label for="dataInicio">Data inicial:</label>
-    <input type="date" id="dataInicio">
+            <header class="cabecalho">
+                <h1>Relatórios</h1>
+                <p>Acompanhe o desempenho das vendas</p>
+            </header>
+            <p id="mensagemRelatorio" role="status" aria-live="polite"></p>
+            <section class="cards">
 
-    <label for="dataFim">Data final:</label>
-    <input type="date" id="dataFim">
+                <div class="card">
+                    <p>Total de pedidos</p>
+                    <h2 id="totalPedidos">—</h2>
+                </div>
 
-    <button class="botao" onclick="gerarRelatorioPeriodo()">
-        Gerar por período
-    </button>
-</div>
-            <h2>Relatório de Vendas</h2>
+                <div class="card">
+                    <p>Vendas confirmadas</p>
+                    <h2 id="vendasConfirmadas">—</h2>
+                </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Pedido</th>
-                        <th>Cliente</th>
-                        <th>Produto</th>
-                        <th>Valor</th>
-                        <th>Pagamento</th>
-                    </tr>
-                </thead>
+                <div class="card">
+                    <p>Faturamento</p>
+                    <h2 id="faturamentoTotal">—</h2>
+                </div>
 
-                <tbody id="tabelaPedidos">
+            </section>
 
-                    
-                </tbody>
-            </table>
+            <section class="box">
+                <div class="filtro-periodo">
+                    <label for="dataInicio">Data inicial:</label>
+                    <input type="date" id="dataInicio">
 
-            <button class="botao" onclick="window.print()">
-                🖨️ Emitir Relatório
-            </button>
+                    <label for="dataFim">Data final:</label>
+                    <input type="date" id="dataFim">
 
-        </section>
+                    <button id="btnGerarPeriodo" class="botao" onclick="gerarRelatorioPeriodo()">
+                        Gerar por período
+                    </button>
+                </div>
+                <h2>Relatório de Vendas</h2>
 
-    </main>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Produto</th>
+                            <th>Valor</th>
+                            <th>Pagamento</th>
+                        </tr>
+                    </thead>
 
-</div>
+                    <tbody id="tabelaPedidos">
 
-<script>
-async function carregarRelatorio() {
-    try {
-        const resposta = await fetch("http://localhost:3000/relatorios/vendas");
-        const dados = await resposta.json();
-const respostaPedidos = await fetch("http://localhost:3000/pedidos");
-const pedidos = await respostaPedidos.json();
 
-const tabelaPedidos = document.getElementById("tabelaPedidos");
+                    </tbody>
+                </table>
 
-tabelaPedidos.innerHTML = "";
+                <button class="botao" onclick="window.print()">
+                    🖨️ Emitir Relatório
+                </button>
 
-pedidos.forEach(pedido => {
-    const linha = document.createElement("tr");
+            </section>
 
-    linha.innerHTML = `
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/pedidoService.js"></script>
+    <script src="js/services/relatorioService.js"></script>
+
+    <script>
+        let periodoInicio = null;
+        let periodoFim = null;
+        async function carregarRelatorio(inicio, fim) {
+            const mensagem = document.getElementById("mensagemRelatorio");
+            mensagem.textContent = "Carregando relatório...";
+            try {
+                const dados = inicio && fim
+                    ? await consultarRelatorioPeriodo(inicio, fim)
+                    : await consultarRelatorioVendas();
+
+                const pedidos = await listarPedidos(inicio, fim);
+                const tabelaPedidos = document.getElementById("tabelaPedidos");
+
+                tabelaPedidos.innerHTML = "";
+                mensagem.textContent = pedidos.length === 0
+                    ? "Nenhum pedido encontrado."
+                    : "";
+                pedidos.forEach(pedido => {
+                    const linha = document.createElement("tr");
+
+                    linha.innerHTML = `
         <td>#${String(pedido.id).padStart(3, "0")}</td>
         <td>${pedido.cliente}</td>
         <td>${pedido.produto}</td>
         <td>${Number(pedido.valor_total).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        })}</td>
+                        style: "currency",
+                        currency: "BRL"
+                    })}</td>
         <td class="${pedido.status === "Confirmado" ? "confirmado" : "pendente"}">
     ${pedido.status}
     ${pedido.status === "Pendente"
-        ? `<br><button onclick="confirmarPagamento(${pedido.id})">Confirmar pagamento</button>`
-        : ""}
+                            ? `<br><button onclick="confirmarPagamento(${pedido.id})">Confirmar pagamento</button>`
+                            : ""}
 </td>
     `;
 
-    tabelaPedidos.appendChild(linha);
-});
-        document.getElementById("totalPedidos").textContent = dados.total_pedidos;
-document.getElementById("vendasConfirmadas").textContent = dados.vendas_confirmadas;
-document.getElementById("faturamentoTotal").textContent =
-    Number(dados.faturamento_total).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-    } catch (erro) {
-        console.error("Erro ao carregar relatório:", erro);
-    }
+                    tabelaPedidos.appendChild(linha);
+                });
+                document.getElementById("totalPedidos").textContent = dados.total_pedidos;
+                document.getElementById("vendasConfirmadas").textContent = dados.vendas_confirmadas ?? 0;
+                document.getElementById("faturamentoTotal").textContent =
+                    Number(dados.faturamento_total).toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    });
+            } catch (erro) {
+                mensagem.textContent = "Não foi possível carregar o relatório. Tente novamente.";
+                console.error("Erro ao carregar relatório:", erro);
+            }
+        }
+        async function gerarRelatorioPeriodo() {
+            const inicio = document.getElementById("dataInicio").value;
+            const fim = document.getElementById("dataFim").value;
+
+            if (!inicio || !fim) {
+                alert("Selecione a data inicial e a data final.");
+                return;
+            }
+
+            if (inicio > fim) {
+                alert("A data inicial não pode ser maior que a data final.");
+                return;
+            }
+
+            periodoInicio = inicio;
+periodoFim = fim;
+
+const botao = document.getElementById("btnGerarPeriodo");
+
+botao.disabled = true;
+botao.textContent = "Carregando...";
+
+try {
+    await carregarRelatorio(periodoInicio, periodoFim);
+} finally {
+    botao.disabled = false;
+    botao.textContent = "Gerar por período";
 }
-async function gerarRelatorioPeriodo() {
-    const inicio = document.getElementById("dataInicio").value;
-    const fim = document.getElementById("dataFim").value;
-
-    if (!inicio || !fim) {
-        alert("Selecione a data inicial e a data final.");
-        return;
-    }
-
-    try {
-        const resposta = await fetch(
-            `http://localhost:3000/relatorios/vendas/periodo?inicio=${inicio}&fim=${fim}`
-        );
-
-        const dados = await resposta.json();
-        console.log("DADOS DO PERÍODO:", dados);
-
-        document.getElementById("totalPedidos").textContent =
-            dados.total_pedidos;
-
-        document.getElementById("vendasConfirmadas").textContent =
-            dados.vendas_confirmadas ?? 0;
-
-        document.getElementById("faturamentoTotal").textContent =
-            Number(dados.faturamento_total).toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            });
-
-    } catch (erro) {
-        console.error("Erro ao gerar relatório por período:", erro);
-        alert("Não foi possível gerar o relatório.");
-    }
-}
-
-async function confirmarPagamento(id) {
-    try {
-        const resposta = await fetch(`http://localhost:3000/pedidos/${id}/pagamento`, {
-            method: "PUT"
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao confirmar pagamento.");
         }
 
-        alert("Pagamento confirmado com sucesso!");
+        async function confirmarPagamento(id) {
+            try {
+                await confirmarPagamentoPedido(id);
 
+                alert("Pagamento confirmado com sucesso!");
+
+                await carregarRelatorio(periodoInicio, periodoFim);
+
+            } catch (erro) {
+                console.error(erro);
+                alert("Não foi possível confirmar o pagamento.");
+            }
+        }
         carregarRelatorio();
-
-    } catch (erro) {
-        console.error(erro);
-        alert("Não foi possível confirmar o pagamento.");
-    }
-}
-carregarRelatorio();
-</script>
+    </script>
 
 
 
 </body>
+
 </html>

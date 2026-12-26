@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +56,7 @@
 
         .menu nav a:hover,
         .menu nav a.ativo {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .conteudo {
@@ -77,7 +78,7 @@
             background: white;
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
         }
 
         .box h2 {
@@ -157,216 +158,210 @@
             }
         }
     </style>
+    <script src="js/authGuard.js"></script>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <aside class="menu">
+        <aside class="menu">
 
-        <div class="logo">
-            <span>🔊</span>
-            <h2>Gestão de Vendas</h2>
-        </div>
+            <div class="logo">
+                <span>🔊</span>
+                <h2>Gestão de Vendas</h2>
+            </div>
 
-        <nav>
-            <a href="dashboard.html">🏠 Dashboard</a>
-            <a href="pedido.html" class="ativo">🛒 Pedidos</a>
-            <a href="#">📦 Produtos</a>
-            <a href="relatorios.html">📊 Relatórios</a>
-            <a href="index.html">🚪 Sair</a>
-        </nav>
+            <nav>
+                <a href="dashboard.html">🏠 Dashboard</a>
+                <a href="pedido.html" class="ativo">🛒 Pedidos</a>
+                <a href="#">📦 Produtos</a>
+                <a href="relatorios.html">📊 Relatórios</a>
+                <a href="index.html" onclick="logout(); return false;">🚪 Sair</a>
+            </nav>
 
-    </aside>
+        </aside>
 
-    <main class="conteudo">
+        <main class="conteudo">
 
-        <header class="cabecalho">
-            <h1>Pedidos</h1>
-            <p>Registre um novo pedido de venda</p>
-        </header>
+            <header class="cabecalho">
+                <h1>Pedidos</h1>
+                <p>Registre um novo pedido de venda</p>
+            </header>
 
-        <section class="box">
+            <section class="box">
 
-            <h2>Novo Pedido</h2>
+                <h2>Novo Pedido</h2>
 
-            <form id="formPedido">
-
-                <div class="campo">
-                    <label for="cliente">Cliente</label>
-
-                    <select id="cliente" required>
-                        <option value="">Selecione o cliente</option>
-
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="produto">Produto</label>
-
-                    <select id="produto" required>
-                        <option value="">Selecione o produto</option>
-
-                    </select>
-                </div>
-
-                <div class="linha">
+                <form id="formPedido">
 
                     <div class="campo">
-                        <label for="quantidade">Quantidade</label>
+                        <label for="cliente">Cliente</label>
 
-                        <input
-                            type="number"
-                            id="quantidade"
-                            min="1"
-                            value="1"
-                            required
-                        >
+                        <select id="cliente" required>
+                            <option value="">Selecione o cliente</option>
+
+                        </select>
                     </div>
 
                     <div class="campo">
-                        <label for="valor">Valor total</label>
+                        <label for="produto">Produto</label>
 
-                        <input
-                            type="text"
-                            id="valor"
-                            value="R$ 0,00"
-                            readonly
-                        >
+                        <select id="produto" required>
+                            <option value="">Selecione o produto</option>
+
+                        </select>
                     </div>
 
-                </div>
+                    <div class="linha">
 
-                <div class="campo">
-                    <label for="pagamento">Forma de pagamento</label>
+                        <div class="campo">
+                            <label for="quantidade">Quantidade</label>
 
-                    <select id="pagamento" required>
-                        <option value="">Selecione a forma de pagamento</option>
-                        <option>PIX</option>
-                        <option value="Boleto">Boleto</option>
-                    </select>
-                </div>
+                            <input type="number" id="quantidade" min="1" value="1" required>
+                        </div>
 
-                <button type="submit" class="botao">
-                    Registrar Pedido
-                </button>
+                        <div class="campo">
+                            <label for="valor">Valor total</label>
 
-                <div class="mensagem" id="mensagem">
-                    Pedido registrado com sucesso!
-                </div>
+                            <input type="text" id="valor" value="R$ 0,00" readonly>
+                        </div>
 
-            </form>
+                    </div>
 
-        </section>
+                    <div class="campo">
+                        <label for="pagamento">Forma de pagamento</label>
 
-    </main>
+                        <select id="pagamento" required>
+                            <option value="">Selecione a forma de pagamento</option>
+                            <option>PIX</option>
+                            <option value="Boleto">Boleto</option>
+                        </select>
+                    </div>
 
-</div>
+                    <button type="submit" class="botao" id="btnRegistrar">
+                        Registrar Pedido
+                    </button>
 
-<script>
-const cliente = document.getElementById("cliente");
-const produto = document.getElementById("produto");
-const quantidade = document.getElementById("quantidade");
-const valor = document.getElementById("valor");
-const pagamento = document.getElementById("pagamento");
-const formulario = document.getElementById("formPedido");
-const mensagem = document.getElementById("mensagem");
-async function carregarClientes() {
-    try {
-        const resposta = await fetch("http://localhost:3000/clientes");
-        const clientes = await resposta.json();
+                    <div class="mensagem" id="mensagem">
+                        Pedido registrado com sucesso!
+                    </div>
 
-        clientes.forEach(clienteCadastrado => {
-            const opcao = document.createElement("option");
+                </form>
 
-            opcao.value = clienteCadastrado.id;
-            opcao.textContent = clienteCadastrado.nome;
+            </section>
 
-            cliente.appendChild(opcao);
-        });
-    } catch (erro) {
-        console.error("Erro ao carregar clientes:", erro);
-    }
-}
+        </main>
 
-carregarClientes();
-async function carregarProdutos() {
-    try {
-        const resposta = await fetch("http://localhost:3000/produtos");
-        const produtos = await resposta.json();
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/clienteService.js"></script>
+    <script src="js/services/produtoService.js"></script>
+    <script src="js/services/pedidoService.js"></script>
+    <script>
+        const cliente = document.getElementById("cliente");
+        const produto = document.getElementById("produto");
+        const quantidade = document.getElementById("quantidade");
+        const valor = document.getElementById("valor");
+        const pagamento = document.getElementById("pagamento");
+        const formulario = document.getElementById("formPedido");
+        const mensagem = document.getElementById("mensagem");
+        const btnRegistrar = document.getElementById("btnRegistrar");
+        async function carregarClientes() {
+            try {
+                const clientes = await listarClientes();
+                clientes.forEach(clienteCadastrado => {
+                    const opcao = document.createElement("option");
 
-        produtos.forEach(produtoCadastrado => {
-            const opcao = document.createElement("option");
+                    opcao.value = clienteCadastrado.id;
+                    opcao.textContent = clienteCadastrado.nome;
 
-            opcao.value = produtoCadastrado.id;
-            opcao.textContent = `${produtoCadastrado.nome} - R$ ${produtoCadastrado.preco.toFixed(2)}`;
-            opcao.dataset.preco = produtoCadastrado.preco;
-
-            produto.appendChild(opcao);
-        });
-    } catch (erro) {
-        console.error("Erro ao carregar produtos:", erro);
-    }
-}
-
-carregarProdutos();
-
-    function calcularTotal() {
-        const opcaoSelecionada = produto.options[produto.selectedIndex];
-        const preco = Number(opcaoSelecionada.dataset.preco || 0);
-        const qtd = Number(quantidade.value);
-
-        const total = preco * qtd;
-
-        valor.value = total.toLocaleString(
-            "pt-BR",
-            {
-                style: "currency",
-                currency: "BRL"
+                    cliente.appendChild(opcao);
+                });
+            } catch (erro) {
+                console.error("Erro ao carregar clientes:", erro);
             }
-        );
-    }
-
-    produto.addEventListener("change", calcularTotal);
-    quantidade.addEventListener("input", calcularTotal);
-
-formulario.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-    calcularTotal();
-    
-    const dadosPedido = {
-        cliente_id: Number(cliente.value),
-        produto_id: Number(produto.value),
-        quantidade: Number(quantidade.value),
-        forma_pagamento: pagamento.value
-    };
-
-    try {
-        const resposta = await fetch("http://localhost:3000/pedidos", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dadosPedido)
-        });
-
-        const dados = await resposta.json();
-
-        if (resposta.ok) {
-            mensagem.textContent = "Pedido registrado com sucesso!";
-            mensagem.style.display = "block";
-        } else {
-            mensagem.textContent = dados.erro || "Erro ao registrar pedido.";
-            mensagem.style.display = "block";
         }
-    } catch (erro) {
-        mensagem.textContent = "Não foi possível conectar à API.";
-        mensagem.style.display = "block";
-    }
-});
-</script>
+
+        carregarClientes();
+        async function carregarProdutos() {
+            try {
+                const produtos = await listarProdutos();
+
+                produtos.forEach(produtoCadastrado => {
+                    const opcao = document.createElement("option");
+
+                    opcao.value = produtoCadastrado.id;
+                    opcao.textContent = `${produtoCadastrado.nome} - R$ ${produtoCadastrado.preco.toFixed(2)}`;
+                    opcao.dataset.preco = produtoCadastrado.preco;
+
+                    produto.appendChild(opcao);
+                });
+            } catch (erro) {
+                console.error("Erro ao carregar produtos:", erro);
+            }
+        }
+
+        carregarProdutos();
+
+        function calcularTotal() {
+            const opcaoSelecionada = produto.options[produto.selectedIndex];
+            const preco = Number(opcaoSelecionada.dataset.preco || 0);
+            const qtd = Number(quantidade.value);
+
+            const total = preco * qtd;
+
+            valor.value = total.toLocaleString(
+                "pt-BR",
+                {
+                    style: "currency",
+                    currency: "BRL"
+                }
+            );
+        }
+
+        produto.addEventListener("change", calcularTotal);
+        quantidade.addEventListener("input", calcularTotal);
+
+        formulario.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            calcularTotal();
+
+            const dadosPedido = {
+                cliente_id: Number(cliente.value),
+                produto_id: Number(produto.value),
+                quantidade: Number(quantidade.value),
+                forma_pagamento: pagamento.value
+            };
+            btnRegistrar.disabled = true;
+            btnRegistrar.textContent = "Registrando...";
+
+            mensagem.textContent = "Aguarde, registrando pedido...";
+            mensagem.style.display = "block";
+            try {
+                await cadastrarPedido(dadosPedido);
+                formulario.reset();
+                calcularTotal();
+                mensagem.textContent = "Pedido registrado com sucesso!";
+                mensagem.style.display = "block";
+
+            } catch (erro) {
+                mensagem.textContent =
+                    erro.response?.data?.erro ||
+                    erro.response?.data?.mensagem ||
+                    "Não foi possível registrar o pedido.";
+
+                mensagem.style.display = "block";
+                console.error(erro);
+            } finally {
+                btnRegistrar.disabled = false;
+                btnRegistrar.textContent = "Registrar Pedido";
+            }
+        });
+    </script>
 
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,7 +48,8 @@
             color: #34495e;
         }
 
-        input, textarea {
+        input,
+        textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #ccc;
@@ -77,6 +79,7 @@
             font-weight: bold;
         }
     </style>
+    <script src="js/authGuard.js"></script>
 </head>
 
 <body>
@@ -102,18 +105,22 @@
             <label for="estoque">Quantidade em estoque</label>
             <input type="number" id="estoque" min="0" required>
 
-            <button type="submit">Cadastrar Produto</button>
+            <button type="submit" id="btnCadastrar">Cadastrar Produto</button>
 
         </form>
 
         <p id="mensagem"></p>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/produtoService.js"></script>
+
     <script>
         const form = document.getElementById("formProduto");
         const mensagem = document.getElementById("mensagem");
-
-        form.addEventListener("submit", async function(evento) {
+        const btnCadastrar = document.getElementById("btnCadastrar");
+        form.addEventListener("submit", async function (evento) {
             evento.preventDefault();
 
             const produto = {
@@ -122,31 +129,30 @@
                 preco: Number(document.getElementById("preco").value),
                 estoque: Number(document.getElementById("estoque").value)
             };
-
+            btnCadastrar.disabled = true;
+            btnCadastrar.textContent = "Cadastrando...";
+            mensagem.textContent = "Aguarde, cadastrando produto...";
             try {
-                const resposta = await fetch("http://localhost:3000/produtos", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(produto)
-                });
-
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-                    throw new Error(dados.erro || "Erro ao cadastrar produto.");
-                }
+                await cadastrarProduto(produto);
 
                 mensagem.textContent = "Produto cadastrado com sucesso!";
                 form.reset();
 
             } catch (erro) {
-                mensagem.textContent = "Não foi possível cadastrar o produto.";
+                mensagem.textContent =
+                    erro.response?.data?.erro ||
+                    erro.response?.data?.mensagem ||
+                    "Não foi possível cadastrar o produto.";
+
                 console.error(erro);
+
+            } finally {
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = "Cadastrar Produto";
             }
         });
     </script>
 
 </body>
+
 </html>

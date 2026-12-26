@@ -111,7 +111,7 @@
 
         <h1>Venda de Caixinha de Som</h1>
 
-        <form action="dashboard.html">
+        <form id="formLogin" method="post">
 
             <div class="campo">
                 <label for="email">E-mail</label>
@@ -133,17 +133,23 @@
                 >
             </div>
 
-            <button type="submit">
+            <button type="submit" id="btnLogin">
                 Entrar
             </button>
 
-        </form>
+           <p id="mensagemLogin" role="status" aria-live="polite"></p>
+
+</form>
 
         <a href="#" class="esqueci-senha">
             Esqueci minha senha
         </a>
 
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script src="js/login.js"></script>
 
 </body>
 </html>
