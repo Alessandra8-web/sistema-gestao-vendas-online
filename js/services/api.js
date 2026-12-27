@@ -1,5 +1,7 @@
 const api = axios.create({
-    baseURL: 'http://localhost:3000',
+    baseURL: ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? 'http://localhost:3000'
+    : 'https://sistema-gestao-vendas-api.onrender.com',,
     headers: {
         'Content-Type': 'application/json'
     }
