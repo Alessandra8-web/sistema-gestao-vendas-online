@@ -347,7 +347,8 @@
                 calcularTotal();
                 mensagem.textContent = "Pedido registrado com sucesso!";
                 mensagem.style.display = "block";
-
+                mensagem.style.backgroundColor = "#e6f4ea";
+                mensagem.style.color = "#166534";
             } catch (erro) {
                 mensagem.textContent =
                     erro.response?.data?.erro ||
@@ -355,6 +356,8 @@
                     "Não foi possível registrar o pedido.";
 
                 mensagem.style.display = "block";
+                mensagem.style.backgroundColor = "#fee2e2";
+                mensagem.style.color = "#b91c1c";
                 console.error(erro);
             } finally {
                 btnRegistrar.disabled = false;
